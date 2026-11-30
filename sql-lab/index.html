@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SQL Lab · Learn SQL by running it</title>
+<meta name="description" content="197 hands-on SQL lessons for MySQL and PostgreSQL. Every query runs in your browser, and the lab shows which rows and columns it touched. Nothing to install, nothing uploaded.">
+<meta property="og:title" content="SQL Lab · Learn SQL by running it">
+<meta property="og:description" content="197 hands-on SQL lessons for MySQL and PostgreSQL that run in your browser, with a view of exactly which rows and columns each query touched.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://abyabyss.github.io/shots/sql-lab/learn-dark.jpg">
+<meta name="theme-color" content="#0a0d13">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2311151e'/%3E%3Crect x='6' y='17' width='20' height='8' rx='2' fill='%23ffd84d'/%3E%3Cpath d='M8 12h16M8 21h9' stroke='%23e9edf5' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('sqllab.theme'); } catch (e) {}
+  if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  document.documentElement.dataset.theme = t;
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="shade"></div>
+<div class="app">
+
+  <aside id="nav" aria-label="Lessons">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="34" height="34"><rect width="32" height="32" rx="8" fill="var(--logo-bg)"/><rect x="6" y="17" width="20" height="8" rx="2" fill="var(--mark)"/><path d="M8 12h16M8 21h9" stroke="var(--logo-ink)" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-t"><b>SQL <mark>Lab</mark></b><small id="brandSub">learn it by running it</small></span>
+      <button class="icon-btn" id="closeNav" type="button" aria-label="Close lesson list">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <div class="prog">
+      <svg class="ring" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
+        <circle cx="24" cy="24" r="20" class="ring-bg"/>
+        <circle cx="24" cy="24" r="20" class="ring-fg" id="ring"/>
+      </svg>
+      <div class="prog-t"><b id="progN">0 / 0</b><span id="progress">solved in Quiz mode</span></div>
+    </div>
+
+    <label class="search">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="search" type="search" placeholder="Search: join, HAVING, null..." aria-label="Search lessons" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </label>
+
+    <div id="cats"></div>
+
+    <div class="navfoot">
+      <a href="../helpers/">← All helpers</a>
+      <a href="../">Aby's portfolio</a>
+    </div>
+  </aside>
+
+  <div class="stage">
+    <header class="top">
+      <button class="icon-btn" id="menuBtn" type="button" aria-controls="nav" aria-label="Show or hide the lesson list">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+      <div class="crumb" id="crumb"><b>SQL Lab</b></div>
+      <div class="controls">
+        <div class="seg dialect" id="dialectSeg" role="group" aria-label="Database">
+          <button type="button" data-d="my" aria-pressed="true"><i class="dot my"></i>MySQL</button>
+          <button type="button" data-d="pg" aria-pressed="false"><i class="dot pg"></i>PostgreSQL</button>
+        </div>
+        <div class="seg" id="modeSeg" role="group" aria-label="Mode">
+          <button type="button" data-m="learn" aria-pressed="true">Learn</button>
+          <button type="button" data-m="quiz" aria-pressed="false">Quiz</button>
+        </div>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch between light and dark">
+          <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.2 5.2l1.8 1.8M17 17l1.8 1.8M18.8 5.2L17 7M7 17l-1.8 1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.500 10.500z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="cols">
+      <div class="col col-l" id="colL">
+        <section class="lesson" id="lesson"></section>
+
+        <section class="work" id="work">
+          <div class="editor">
+            <div class="ed-bar">
+              <span class="ed-tab"><i class="dot my" id="edDot"></i><span id="dBadge">query.mysql.sql</span></span>
+              <label for="sql" id="edLabel">Edit it and watch the result change</label>
+            </div>
+            <div class="ed-body">
+              <div id="hl" class="hl" aria-hidden="true"></div>
+              <textarea id="sql" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="Type your SQL here"></textarea>
+            </div>
+            <div class="keys" id="keys" aria-label="Insert keyword"></div>
+          </div>
+          <div class="actions">
+            <button class="btn primary" id="runBtn" type="button">
+              <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M7 4.500v15l12-7.500z" fill="currentColor"/></svg>Run<kbd id="runKbd">Ctrl ↵</kbd>
+            </button>
+            <button class="btn primary" id="checkBtn" type="button">
+              <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>Check answer<kbd id="checkKbd">Ctrl ↵</kbd>
+            </button>
+            <button class="btn" id="hintBtn" type="button">Hint</button>
+            <button class="btn" id="showBtn" type="button">Show answer</button>
+            <span class="spacer"></span>
+            <button class="btn ghost" id="resetBtn" type="button">Reset query</button>
+          </div>
+          <div class="msg" id="msg" role="status"></div>
+          <div class="hintbox" id="hint"></div>
+        </section>
+      </div>
+
+      <div class="col col-r" id="colR">
+        <div class="tabs" role="tablist" aria-label="Output">
+          <button type="button" role="tab" id="tabOut" data-tab="out" aria-selected="true" aria-controls="paneOut">Output</button>
+          <button type="button" role="tab" id="tabDb" data-tab="db" aria-selected="false" aria-controls="paneDb">Database <span class="tab-n">6 tables</span></button>
+        </div>
+
+        <div class="pane" id="paneOut" role="tabpanel" aria-labelledby="tabOut">
+          <section class="card" id="target" hidden></section>
+          <section class="card" id="results"><p class="quiet loading">Loading the database engine...</p></section>
+          <section class="card" id="visual" hidden></section>
+        </div>
+
+        <div class="pane" id="paneDb" role="tabpanel" aria-labelledby="tabDb" hidden>
+          <section class="card">
+            <div class="sec"><h3>How the tables connect</h3><span class="count">a small company and its shop</span></div>
+            <div class="er">
+              <svg viewBox="0 8 640 180" role="img" aria-label="customers link to orders by customer_id, orders link to order_items by order_id, order_items link to products by product_id, departments link to employees by dept_id, and employees link to themselves by manager_id">
+                <g class="er-l">
+                  <path d="M150 40H255"/><path d="M385 40H490"/><path d="M555 58V138"/><path d="M150 156H255"/>
+                  <path d="M385 148c44-6 44 22 0 16"/>
+                </g>
+                <g class="er-k">
+                  <text x="202" y="32">customer_id</text><text x="437" y="32">order_id</text>
+                  <text x="563" y="102" text-anchor="start">product_id</text><text x="202" y="148">dept_id</text>
+                  <text x="428" y="159" text-anchor="start">manager_id</text>
+                </g>
+                <g class="er-n">
+                  <rect x="20" y="22" width="130" height="36" rx="8"/><text x="85" y="45">customers</text>
+                  <rect x="255" y="22" width="130" height="36" rx="8"/><text x="320" y="45">orders</text>
+                  <rect x="490" y="22" width="130" height="36" rx="8"/><text x="555" y="45">order_items</text>
+                  <rect x="490" y="138" width="130" height="36" rx="8"/><text x="555" y="161">products</text>
+                  <rect x="20" y="138" width="130" height="36" rx="8"/><text x="85" y="161">departments</text>
+                  <rect x="255" y="138" width="130" height="36" rx="8"/><text x="320" y="161">employees</text>
+                </g>
+              </svg>
+            </div>
+          </section>
+          <div class="tbls" id="tbls"></div>
+        </div>
+
+        <footer class="foot">Queries run in your browser on a small embedded database with a MySQL and PostgreSQL compatibility layer, so you can practise without installing anything. It checks dialect-specific syntax and rejects the other database's spelling. A few behaviours differ from real servers, such as exact number formatting. The database resets before every run.</footer>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="../vendor/sql-asm.js"></script>
+<script src="engine.js"></script>
+<script src="lessons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
