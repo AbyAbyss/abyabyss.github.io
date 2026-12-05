@@ -348,6 +348,29 @@ export const PROJECTS = [
     ]
   },
   {
+    "name": "SQL Lab",
+    "meta": "SQL Course · Runs in the Browser",
+    "site": {
+      "href": "sql-lab/",
+      "label": "Open the lab"
+    },
+    "desc": "197 hands-on SQL lessons across 18 chapters, from SELECT to window functions, recursive CTEs and transactions, with MySQL and PostgreSQL versions of each. Queries run in the browser on SQLite compiled to JavaScript behind a dialect layer that rejects the other database's syntax. After each run the lab highlights which rows and columns the query touched and shows the row count after every clause. Quiz mode checks your result against a target, with two levels of hint.",
+    "tech": [
+      "JavaScript",
+      "SQL",
+      "SQLite",
+      "sql.js",
+      "MySQL",
+      "PostgreSQL"
+    ],
+    "shots": [
+      "shots/sql-lab/learn-dark.jpg",
+      "shots/sql-lab/quiz-dark.jpg",
+      "shots/sql-lab/learn-light.jpg",
+      "shots/sql-lab/database-light.jpg"
+    ]
+  },
+  {
     "name": "InkTerm",
     "meta": "AI Terminal · Tauri",
     "repo": "https://github.com/AbyAbyss/InkTerm",
