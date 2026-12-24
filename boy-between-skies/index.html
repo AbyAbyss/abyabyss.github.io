@@ -25,9 +25,9 @@
       media="print"
       onload="this.media = 'all'"
     />
-    <script type="module" crossorigin src="./assets/index-BRgjk47b.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/game-xXGyo643.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-Dr49Mt82.css">
+    <script type="module" crossorigin src="./assets/index-CMvhZx7A.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/game-DJnwzdG4.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-Dhz9gRcy.css">
   </head>
   <body>
     <canvas id="c" tabindex="0" aria-label="Game view"></canvas>
@@ -74,45 +74,24 @@
           <path d="M22 3v9M41 22h-9M22 41v-9M3 22h9" />
         </svg>
       </div>
-      <!-- a grid, so nothing in it can land on anything else: health and quest, messages, map -->
+      <!-- a grid, so nothing in it can land on anything else: health and quest, messages, pause -->
       <div id="top">
         <div id="tl" class="sh">
           <div id="hearts"></div>
-          <div id="pips"></div>
           <div id="quest"><b></b><span></span></div>
         </div>
-        <div id="pty"></div>
         <div id="mid">
-          <div id="clock" class="sh"></div>
-          <div id="boss" class="sh hide">
-            <b></b>
-            <div><i></i></div>
-          </div>
           <div id="toast" role="status" style="opacity: 0"></div>
-          <div id="cf">
-            <div id="combo" class="sh" style="opacity: 0"></div>
-            <div id="feed"></div>
-          </div>
         </div>
         <div id="tr" class="sh">
           <div id="tbs">
             <button id="menuB" aria-label="Pause and settings"></button>
-            <button id="bagB" aria-label="Bag, weapons, missions and friends"></button>
-          </div>
-          <div id="tm">
-            <canvas id="mini" width="224" height="224" role="button" aria-label="Map"></canvas>
-            <div>
-              <div id="purse"></div>
-              <div id="lvl"><span></span><i></i></div>
-            </div>
           </div>
         </div>
       </div>
-      <button id="food" aria-label="Eat"></button>
       <button id="use" class="hide"></button>
       <div id="joy" class="hide"><i></i></div>
       <div id="acts"></div>
-      <div id="els"></div>
     </div>
     <div class="lay" id="msg">
       <div class="bar t"></div>
@@ -120,17 +99,7 @@
       <div id="area" class="sh"><b></b><span></span></div>
     </div>
     <div class="lay" id="fade"></div>
-    <div class="lay hide" id="fish">
-      <p id="fishT" role="status"></p>
-      <div id="fbar">
-        <div id="fzone"></div>
-        <div id="fmark"></div>
-      </div>
-      <button class="pill" id="fishX">Stop fishing</button>
-    </div>
     <div class="lay sh" id="nar" style="z-index: 5"><span></span></div>
-    <div class="lay hide" id="led"></div>
-    <div class="lay hide" id="plan"></div>
     <div class="lay hide" id="dlg">
       <div id="dbox">
         <b></b>
@@ -147,18 +116,11 @@
           Kit falls up into a red moon, and lands in a country of flying swans and stolen voices, a thousand
           years ago.
         </p>
-        <!-- the older story is not offered any more -->
-        <p id="tSay" class="out">
-          Kit grew up in a children's home with a compass that never pointed north. Tonight, on his way home
-          from the office, it starts to turn.
-        </p>
       </div>
       <div>
         <div class="row">
           <button class="btn hide" id="bMoonGo">Continue</button
           ><button class="btn" id="bMoon">Begin the story</button
-          ><button class="btn hide out" id="bCont">Continue</button
-          ><button class="btn out" id="bNew">Begin the story</button
           ><button class="btn alt" id="bSet">Settings</button
           ><button class="btn alt hide" id="bFull">Full screen</button>
         </div>
@@ -173,41 +135,12 @@
       </picture>
       <u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u>
     </div>
-    <div class="lay panel hide" id="mapP" role="dialog" aria-label="Map">
-      <div id="mapB">
-        <div id="mapW"><canvas id="mapC" width="800" height="800"></canvas></div>
-        <div id="mapS">
-          <span id="mapT" role="status"></span>
-          <div id="mapL"></div>
-          <button class="btn" id="mapX">Close</button>
-        </div>
-      </div>
-    </div>
-    <div class="lay panel hide" id="menuP" role="dialog" aria-label="Bag, weapons, missions and friends">
-      <div class="card">
-        <header class="tabs" id="mtabs"></header>
-        <div class="bd" id="mbody"></div>
-        <footer><button class="btn" id="menuX">Close</button></footer>
-      </div>
-    </div>
-    <div class="lay panel hide" id="shopP" role="dialog" aria-labelledby="shT">
-      <div class="card">
-        <header>
-          <h2 id="shT"></h2>
-          <p id="shC"></p>
-        </header>
-        <div class="bd" id="shB"></div>
-        <footer><button class="btn" id="shX">Leave</button></footer>
-      </div>
-    </div>
     <div class="lay panel hide" id="setP" role="dialog" aria-labelledby="setT">
       <div class="card">
         <header><h2 id="setT"></h2></header>
         <div class="bd">
           <div id="setG">
-            <button class="btn alt" id="setBag">Bag and missions</button
-            ><button class="btn alt" id="setMap">Map</button>
-            <p class="dim" id="setS"></p>
+            <p class="dim">Your story saves by itself at the start of every scene.</p>
           </div>
           <div class="set">
             <label for="vM">Music</label><input id="vM" type="range" min="0" max="1" step=".05" />
@@ -219,11 +152,7 @@
             <label for="vV">Voices</label><input id="vV" type="range" min="0" max="1" step=".05" />
           </div>
           <div class="set hide" id="langs">
-            <span
-              >Voices in The Red Moon<small class="dim"
-                >The words on the screen are always English.</small
-              ></span
-            >
+            <span>Voices<small class="dim">The words on the screen are always English.</small></span>
             <div class="seg" id="lseg"></div>
           </div>
           <div class="set">
