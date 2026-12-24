@@ -5,7 +5,7 @@
     <title>The Boy Between Skies</title>
     <meta
       name="description"
-      content="A story-driven 3D open-world action adventure game that runs in the browser with Three.js. Play Kit, an orphan turned office worker with glasses, a navy and gold coat, a crystal sword and a teleporting power, who falls from a rainy modern city into a land of floating islands and ancient machines. Explore, glide, blink, solve shrine puzzles, level up, collect weapons, take missions, recruit friends, talk to characters, ride a machine and fight a giant boss. Anime-style visuals, touch, keyboard and gamepad controls."
+      content="A story-driven 3D adventure game that runs in the browser with Three.js. Kit, an accountant who grew up in a children's home, falls up into a red moon and lands a thousand years ago, in a country inspired by the old kingdoms of South India, with flying swans, steel arms and stolen voices. Fly a swan chariot, swim up a river that stands on end, fight empty suits of bronze and ask the right question. Touch, keyboard and gamepad controls."
     />
     <meta
       name="viewport"
@@ -25,25 +25,21 @@
       media="print"
       onload="this.media = 'all'"
     />
-    <script type="module" crossorigin src="./assets/index-VuZX_-a-.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/game-BCnUNWz6.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DrjErGEa.css">
+    <script type="module" crossorigin src="./assets/index-By85ggiR.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/game-DsdLv9-D.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-B-P0ljXL.css">
   </head>
   <body>
     <canvas id="c" tabindex="0" aria-label="Game view"></canvas>
-    <div id="load">
-      <svg viewBox="0 0 80 80" aria-hidden="true">
-        <circle cx="40" cy="40" r="35" fill="#16284d" stroke="#ffd98a" stroke-width="3" />
-        <path d="M40 9v7M40 64v7M9 40h7M64 40h7" stroke="#ffd98a99" stroke-width="2.5" />
-        <g id="needle">
-          <path d="M40 17l7 23H33z" fill="#fffaf0" />
-          <path d="M40 63l7-23H33z" fill="#8fe3ff" />
-          <circle cx="40" cy="40" r="3.500" fill="#16284d" />
-        </g>
-      </svg>
-      <b>The Boy Between Skies</b><span id="ltxt" role="status">Loading characters</span><i></i>
-      <small class="turn">Turn your phone sideways for a wider view.</small>
-      <button class="btn hide" id="again" onclick="location.reload()">Try again</button>
+    <div class="lay cover" id="load">
+      <div>
+        <h1>The Boy Between Skies<small>The Red Moon</small></h1>
+      </div>
+      <div>
+        <span id="ltxt" role="status">Loading characters</span><i></i>
+        <small class="turn">Turn your phone sideways for a wider view.</small>
+        <button class="btn hide" id="again" onclick="location.reload()">Try again</button>
+      </div>
     </div>
     <div class="lay hide" id="hud">
       <div id="fbs"></div>
@@ -144,9 +140,9 @@
     </div>
     <button id="one" class="btn hide"></button>
     <button id="skip" class="pill hide">Skip</button>
-    <div class="lay hide" id="title">
+    <div class="lay cover hide" id="title">
       <div>
-        <h1>The Boy Between Skies</h1>
+        <h1>The Boy Between Skies<small>The Red Moon</small></h1>
         <p id="mSay">
           Kit falls up into a red moon, and lands in a country of flying swans and stolen voices, a thousand
           years ago.
@@ -168,6 +164,14 @@
         </div>
         <small class="turn">Turn your phone sideways for a wider view.</small>
       </div>
+    </div>
+    <!-- the picture behind the title, there before anything else is: tools/title.mjs takes it. Petals fall past it -->
+    <div class="lay" id="sight">
+      <picture>
+        <source media="(max-aspect-ratio: 4/5)" srcset="./assets/title-tall-B4SkhHAZ.webp" />
+        <img src="./assets/title-wide-T6yeT4Xv.webp" alt="" fetchpriority="high" />
+      </picture>
+      <u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u>
     </div>
     <div class="lay panel hide" id="mapP" role="dialog" aria-label="Map">
       <div id="mapB">
@@ -213,6 +217,14 @@
           </div>
           <div class="set">
             <label for="vV">Voices</label><input id="vV" type="range" min="0" max="1" step=".05" />
+          </div>
+          <div class="set hide" id="langs">
+            <span
+              >Voices in The Red Moon<small class="dim"
+                >The words on the screen are always English.</small
+              ></span
+            >
+            <div class="seg" id="lseg"></div>
           </div>
           <div class="set">
             <label for="vL">Look speed</label><input id="vL" type="range" min=".4" max="2.2" step=".1" />
