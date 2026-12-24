@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>The Boy Between Skies</title>
+    <meta
+      name="description"
+      content="A story-driven 3D open-world action adventure game that runs in the browser with Three.js. Play Kit, an orphan turned office worker with glasses, a navy and gold coat, a crystal sword and a teleporting power, who falls from a rainy modern city into a land of floating islands and ancient machines. Explore, glide, blink, solve shrine puzzles, level up, collect weapons, take missions, recruit friends, talk to characters, ride a machine and fight a giant boss. Anime-style visuals, touch, keyboard and gamepad controls."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#101c38" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- print until loaded, so a slow font server never holds back the loading screen -->
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Marcellus&family=Alegreya+Sans:wght@400;500;700;800&display=swap"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <script type="module" crossorigin src="./assets/index-Cyvm3jm1.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/game-CSMpsmiB.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-BMKM71nG.css">
+  </head>
+  <body>
+    <canvas id="c" tabindex="0" aria-label="Game view"></canvas>
+    <div id="load">
+      <svg viewBox="0 0 80 80" aria-hidden="true">
+        <circle cx="40" cy="40" r="35" fill="#16284d" stroke="#ffd98a" stroke-width="3" />
+        <path d="M40 9v7M40 64v7M9 40h7M64 40h7" stroke="#ffd98a99" stroke-width="2.5" />
+        <g id="needle">
+          <path d="M40 17l7 23H33z" fill="#fffaf0" />
+          <path d="M40 63l7-23H33z" fill="#8fe3ff" />
+          <circle cx="40" cy="40" r="3.500" fill="#16284d" />
+        </g>
+      </svg>
+      <b>The Boy Between Skies</b><span id="ltxt" role="status">Loading characters</span><i></i>
+      <small class="turn">Turn your phone sideways for a wider view.</small>
+      <button class="btn hide" id="again" onclick="location.reload()">Try again</button>
+    </div>
+    <div class="lay hide" id="hud">
+      <div id="fbs"></div>
+      <svg id="stam" viewBox="0 0 46 46">
+        <circle cx="23" cy="23" r="17" fill="none" stroke="#0a153088" stroke-width="7" />
+        <circle
+          id="stc"
+          cx="23"
+          cy="23"
+          r="17"
+          fill="none"
+          stroke="#9be86a"
+          stroke-width="5"
+          pathLength="100"
+          stroke-dasharray="100 100"
+          transform="rotate(-90 23 23)"
+        />
+      </svg>
+      <div id="mark" class="sh hide">
+        <svg viewBox="0 0 22 22">
+          <path d="M11 1l8 10-8 10-8-10z" fill="#ffd98a" stroke="#5a3d10" stroke-width="1.2" /></svg
+        ><span></span>
+      </div>
+      <div id="ret" class="hide">
+        <svg viewBox="0 0 44 44" fill="none" stroke="#8fe3ff" stroke-width="3">
+          <path d="M22 4l5 7M40 22l-7 5M22 40l-5-7M4 22l7-5" />
+          <circle cx="22" cy="22" r="4" fill="#fff" />
+        </svg>
+      </div>
+      <div id="lock" class="hide">
+        <svg viewBox="0 0 44 44" fill="none" stroke="#ff9d7a" stroke-width="3">
+          <path d="M22 3v9M41 22h-9M22 41v-9M3 22h9" />
+        </svg>
+      </div>
+      <!-- a grid, so nothing in it can land on anything else: health and quest, messages, map -->
+      <div id="top">
+        <div id="tl" class="sh">
+          <div id="hearts"></div>
+          <div id="pips"></div>
+          <div id="quest"><b></b><span></span></div>
+        </div>
+        <div id="pty"></div>
+        <div id="mid">
+          <div id="clock" class="sh"></div>
+          <div id="boss" class="sh hide">
+            <b></b>
+            <div><i></i></div>
+          </div>
+          <div id="toast" role="status" style="opacity: 0"></div>
+          <div id="cf">
+            <div id="combo" class="sh" style="opacity: 0"></div>
+            <div id="feed"></div>
+          </div>
+        </div>
+        <div id="tr" class="sh">
+          <div id="tbs">
+            <button id="menuB" aria-label="Pause and settings"></button>
+            <button id="bagB" aria-label="Bag, weapons, missions and friends"></button>
+          </div>
+          <div id="tm">
+            <canvas id="mini" width="224" height="224" role="button" aria-label="Map"></canvas>
+            <div>
+              <div id="purse"></div>
+              <div id="lvl"><span></span><i></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button id="food" aria-label="Eat"></button>
+      <button id="use" class="hide"></button>
+      <div id="joy" class="hide"><i></i></div>
+      <div id="acts"></div>
+      <div id="els"></div>
+    </div>
+    <div class="lay" id="msg">
+      <div class="bar t"></div>
+      <div class="bar b"></div>
+      <div id="area" class="sh"><b></b><span></span></div>
+    </div>
+    <div class="lay" id="fade"></div>
+    <div class="lay hide" id="fish">
+      <p id="fishT" role="status"></p>
+      <div id="fbar">
+        <div id="fzone"></div>
+        <div id="fmark"></div>
+      </div>
+      <button class="pill" id="fishX">Stop fishing</button>
+    </div>
+    <div class="lay sh" id="nar" style="z-index: 5"><span></span></div>
+    <div class="lay hide" id="led"></div>
+    <div class="lay hide" id="plan"></div>
+    <div class="lay hide" id="dlg">
+      <div id="dbox">
+        <b></b>
+        <p></p>
+        <div id="opts"></div>
+      </div>
+    </div>
+    <button id="one" class="btn hide"></button>
+    <button id="skip" class="pill hide">Skip</button>
+    <div class="lay hide" id="title">
+      <div>
+        <h1>The Boy Between Skies</h1>
+        <div id="books" class="tabs">
+          <button data-book="moon">The Red Moon</button
+          ><button data-book="isles">The Floating Islands</button>
+        </div>
+        <p id="mSay" data-in="moon">
+          Kit falls up into a red moon, and lands in a country of flying swans and stolen voices, a thousand
+          years ago.
+        </p>
+        <p id="tSay" data-in="isles">
+          Kit grew up in a children's home with a compass that never pointed north. Tonight, on his way home
+          from the office, it starts to turn.
+        </p>
+      </div>
+      <div>
+        <div class="row">
+          <button class="btn hide" id="bMoonGo" data-in="moon">Continue</button
+          ><button class="btn" id="bMoon" data-in="moon">Begin the story</button
+          ><button class="btn hide" id="bCont" data-in="isles">Continue</button
+          ><button class="btn" id="bNew" data-in="isles">Begin the story</button
+          ><button class="btn alt" id="bSet">Settings</button
+          ><button class="btn alt hide" id="bFull">Full screen</button>
+        </div>
+        <small class="turn">Turn your phone sideways for a wider view.</small>
+      </div>
+    </div>
+    <div class="lay panel hide" id="mapP" role="dialog" aria-label="Map">
+      <div id="mapB">
+        <div id="mapW"><canvas id="mapC" width="800" height="800"></canvas></div>
+        <div id="mapS">
+          <span id="mapT" role="status"></span>
+          <div id="mapL"></div>
+          <button class="btn" id="mapX">Close</button>
+        </div>
+      </div>
+    </div>
+    <div class="lay panel hide" id="menuP" role="dialog" aria-label="Bag, weapons, missions and friends">
+      <div class="card">
+        <header class="tabs" id="mtabs"></header>
+        <div class="bd" id="mbody"></div>
+        <footer><button class="btn" id="menuX">Close</button></footer>
+      </div>
+    </div>
+    <div class="lay panel hide" id="shopP" role="dialog" aria-labelledby="shT">
+      <div class="card">
+        <header>
+          <h2 id="shT"></h2>
+          <p id="shC"></p>
+        </header>
+        <div class="bd" id="shB"></div>
+        <footer><button class="btn" id="shX">Leave</button></footer>
+      </div>
+    </div>
+    <div class="lay panel hide" id="setP" role="dialog" aria-labelledby="setT">
+      <div class="card">
+        <header><h2 id="setT"></h2></header>
+        <div class="bd">
+          <div id="setG">
+            <button class="btn alt" id="setBag">Bag and missions</button
+            ><button class="btn alt" id="setMap">Map</button>
+            <p class="dim" id="setS"></p>
+          </div>
+          <div class="set">
+            <label for="vM">Music</label><input id="vM" type="range" min="0" max="1" step=".05" />
+          </div>
+          <div class="set">
+            <label for="vS">Sound effects</label><input id="vS" type="range" min="0" max="1" step=".05" />
+          </div>
+          <div class="set">
+            <label for="vV">Voices</label><input id="vV" type="range" min="0" max="1" step=".05" />
+          </div>
+          <div class="set">
+            <label for="vL">Look speed</label><input id="vL" type="range" min=".4" max="2.2" step=".1" />
+          </div>
+          <div class="set">
+            <span>Text size</span>
+            <div class="seg" id="tseg"></div>
+          </div>
+          <div class="set">
+            <span>Camera shake</span>
+            <div class="seg" id="sseg"></div>
+          </div>
+          <div class="set" id="handR">
+            <span>Move with</span>
+            <div class="seg" id="hseg"></div>
+          </div>
+          <div class="set" id="fullR">
+            <span>Full screen</span>
+            <div class="seg" id="fseg"></div>
+          </div>
+          <div class="set">
+            <span>Graphics<small class="dim" id="qnote"></small></span>
+            <div class="seg" id="qseg"></div>
+          </div>
+          <h3>Controls</h3>
+          <div id="keys" class="keys"></div>
+          <p class="dim">
+            Built with three.js. Base character models: VRoid sample avatars by pixiv (CC0). Motion: Universal
+            Animation Library 1 and 2 by Quaternius (CC0).
+          </p>
+        </div>
+        <footer>
+          <button class="btn" id="setX">Back</button><button class="btn alt" id="setQ">Quit to title</button>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>
