@@ -106,5 +106,19 @@
   {"id":"rm1-kit-notfrom","who":"kit","en":"I'm Kit! I'm not FROM the moon!","mix":"en","has":["en"]},
   {"id":"rm1-kit-feet","who":"kit","en":"What are you wearing on your feet?","mix":"en","has":["en"]},
   {"id":"rm1-mugil-hold","who":"mugil","en":"They're from your moon! They want you back! Hold this!","mix":"en","has":["en"]},
-  {"id":"rm1-kit-nobody","who":"kit","en":"And nobody had.","mix":"en","has":["en"]}
+  {"id":"rm1-kit-nobody","who":"kit","en":"And nobody had.","mix":"en","has":["en"]},
+  {"id":"rm1-mugil-passenger","who":"mugil","en":"We've got a passenger! Wipe him off on something!","mix":"en","has":["en"]},
+  {"id":"rm1-mugil-rice","who":"mugil","en":"That was MY rice!","mix":"en","has":["en"]},
+  {"id":"rm1-mugil-wall","who":"mugil","en":"Lovely. Mind the wall. That was the wall.","mix":"en","has":["en"]},
+  {"id":"rm1-mugil-ears","who":"mugil","en":"Your ears say no.","mix":"en","has":["en"]},
+  {"id":"rm1-mugil-under","who":"mugil","en":"Under! Under! It's bigger than us!","mix":"en","has":["en"]},
+  {"id":"rm1-mugil-baker","who":"mugil","en":"That's the baker's. He'll want it back.","mix":"en","has":["en"]},
+  {"id":"rm1-mugil-in-there","who":"mugil","en":"In there!","mix":"en","has":["en"]},
+  {"id":"rm1-mugil-go-up","who":"mugil","en":"Well, we want to go up!","mix":"en","has":["en"]},
+  {"id":"rm1-mugil-scarf","who":"mugil","en":"You're sitting on his scarf.","mix":"en","has":["en"]},
+  {"id":"rm1-kit-sums","who":"kit","en":"I do sums! I do people's SUMS!","mix":"en","has":["en"]},
+  {"id":"rm1-kit-pips","who":"kit","en":"That's not mine! It's PIP'S!","mix":"en","has":["en"]},
+  {"id":"rm1-kit-going-up","who":"kit","en":"It's going UP!","mix":"en","has":["en"]},
+  {"id":"rm1-kit-whose","who":"kit","en":"Whose?","mix":"en","has":["en"]},
+  {"id":"rm1-kit-whos-that","who":"kit","en":"Who's that?","mix":"en","has":["en"]}
 ]
