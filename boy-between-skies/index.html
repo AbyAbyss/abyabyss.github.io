@@ -25,9 +25,9 @@
       media="print"
       onload="this.media = 'all'"
     />
-    <script type="module" crossorigin src="./assets/index-BUzH4kKd.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/game-C_XUlQwN.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-Dhz9gRcy.css">
+    <script type="module" crossorigin src="./assets/index-DDhISVjZ.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/game-Be7ySwgn.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-BHPCzViy.css">
   </head>
   <body>
     <canvas id="c" tabindex="0" aria-label="Game view"></canvas>
@@ -41,6 +41,7 @@
         <button class="btn hide" id="again" onclick="location.reload()">Try again</button>
       </div>
     </div>
+    <div id="speed" class="hide"></div>
     <div class="lay hide" id="hud">
       <div id="fbs"></div>
       <svg id="stam" viewBox="0 0 46 46">
@@ -177,6 +178,10 @@
           <div class="set">
             <span>Graphics<small class="dim" id="qnote"></small></span>
             <div class="seg" id="qseg"></div>
+          </div>
+          <div class="set">
+            <span>Show speed</span>
+            <div class="seg" id="pseg"></div>
           </div>
           <h3>Controls</h3>
           <div id="keys" class="keys"></div>
