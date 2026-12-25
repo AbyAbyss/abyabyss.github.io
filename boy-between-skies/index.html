@@ -25,9 +25,9 @@
       media="print"
       onload="this.media = 'all'"
     />
-    <script type="module" crossorigin src="./assets/index-DDhISVjZ.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/game-Be7ySwgn.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-BHPCzViy.css">
+    <script type="module" crossorigin src="./assets/index-hq899wtg.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/game-BWCy7oC-.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-BpTGwHyD.css">
   </head>
   <body>
     <canvas id="c" tabindex="0" aria-label="Game view"></canvas>
@@ -88,6 +88,7 @@
           <div id="tbs">
             <button id="menuB" aria-label="Pause and settings"></button>
           </div>
+          <button id="mini" class="hide" aria-label="Map"><canvas></canvas></button>
         </div>
       </div>
       <button id="use" class="hide"></button>
@@ -136,6 +137,14 @@
       </picture>
       <u></u><u></u><u></u><u></u><u></u><u></u><u></u><u></u>
     </div>
+    <div class="lay panel hide" id="mapP" role="dialog" aria-labelledby="mapT">
+      <canvas></canvas>
+      <header>
+        <h2 id="mapT"></h2>
+        <p></p>
+      </header>
+      <button id="mapX" class="btn alt">Close</button>
+    </div>
     <div class="lay panel hide" id="setP" role="dialog" aria-labelledby="setT">
       <div class="card">
         <header><h2 id="setT"></h2></header>
@@ -162,6 +171,10 @@
           <div class="set">
             <span>Text size</span>
             <div class="seg" id="tseg"></div>
+          </div>
+          <div class="set">
+            <span>Small map</span>
+            <div class="seg" id="mseg"></div>
           </div>
           <div class="set">
             <span>Camera shake</span>
