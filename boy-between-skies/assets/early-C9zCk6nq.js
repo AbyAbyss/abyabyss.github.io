@@ -1,1 +1,0 @@
-export{p as from}from"./clothes-Cq6dslD8.js";
