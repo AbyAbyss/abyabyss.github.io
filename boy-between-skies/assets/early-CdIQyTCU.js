@@ -1,0 +1,1 @@
+export{p as from}from"./clothes-CFAa-hYc.js";
