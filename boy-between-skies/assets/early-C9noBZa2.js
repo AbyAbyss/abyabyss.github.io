@@ -1,0 +1,1 @@
+export{f as from}from"./clothes-BUm-EpDm.js";
